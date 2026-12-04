@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src ipc: http://ipc.localhost">
+<title>Image en son</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<h1>Image en sons</h1>
+<p>L'image est lue de gauche à droite. La hauteur d'un point donne la note (en haut, aigu) et sa luminosité donne le volume.</p>
+<div class="row">
+<label class="f" style="max-width:100%">Votre image<input id="fichier" type="file" accept="image/*" style="max-width:100%;font:inherit"></label>
+<span id="nom" role="status" style="color:var(--mut)">Image d'exemple affichée. Choisissez la vôtre, glissez-la sur le cadre ou collez-la (Ctrl+V).</span>
+</div>
+<div id="zone"><canvas id="vue" width="720" height="360"></canvas><div id="tete"></div></div>
+<div class="row">
+<button class="main" id="jouer">▶ Écouter</button>
+<button id="exporter">Télécharger le son (.wav)</button>
+<span id="etat" role="status" style="color:var(--mut)"></span>
+</div>
+<div class="reg">
+<label class="f">Style<select id="style"><option value="penta">Musical (gamme pentatonique)</option><option value="libre">Brut (toutes les fréquences)</option></select></label>
+<label class="f">Timbre<select id="timbre"><option value="doux">Doux</option><option value="orgue">Orgue</option><option value="retro">Rétro 8 bits</option></select></label>
+<label class="f"><span>Durée : <b id="dv">8</b> s</span><input id="duree" type="range" min="3" max="30" value="8"></label>
+<label class="f">Zones qui sonnent<select id="inv"><option value="0">Les zones claires</option><option value="1">Les zones sombres (dessin sur papier)</option><option value="2">Les formes (ignorer le fond)</option></select></label>
+</div>
+</main>
+<script src="app.js"></script>
+</body></html>

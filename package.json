@@ -1,0 +1,23 @@
+{
+  "name": "image-en-son",
+  "version": "1.0.0",
+  "description": "Transforme une image en son, hors ligne",
+  "author": "Image en son",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --publish never",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "fr.imageenson.desktop",
+    "productName": "ImageEnSon",
+    "files": ["electron/**", "ui/**", "package.json"],
+    "portable": { "artifactName": "ImageEnSon.exe" }
+  }
+}
