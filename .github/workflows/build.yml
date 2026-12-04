@@ -34,3 +34,15 @@ jobs:
           cp "$(find src-tauri/gen/android -name '*.apk' | head -n1)" sortie/ImageEnSon.apk
       - uses: actions/upload-artifact@v6
         with: { name: ImageEnSon-Android, path: sortie/ImageEnSon.apk, if-no-files-found: error }
+  publier:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: fichiers, merge-multiple: true }
+      - name: Publier les fichiers en téléchargement direct
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "version-${{ github.run_number }}" fichiers/ImageEnSon.apk fichiers/ImageEnSon.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ImageEnSon ${{ github.run_number }}" --latest
